@@ -1,0 +1,272 @@
+# AI Coding Workstation - Flutter Project
+
+## Project Initialized: December 28, 2026
+
+This Flutter project is structured for iPhone AI coding workstation development,
+targeting cloud iOS builds via Codemagic from a Windows development environment.
+
+## Directory Structure
+
+```
+ai_coding_workstation/
+├── .gitignore
+├── pubspec.yaml
+├── flutter/
+│   ├── packages/
+│   └── config/
+├── lib/
+│   ├── app/
+│   ├── core/
+│   ├── features/
+│   │   ├── workspace/
+│   │   ├── terminal/
+│   │   ├── agents/
+│   │   ├── providers/
+│   │   ├── models/
+│   │   ├── projects/
+│   │   └── settings/
+│   └── services/
+├── test/
+├── docs/
+└── codemagic.yaml
+```
+
+## pubspec.yaml
+
+```yaml
+name: ai_coding_workstation
+description: A Flutter application that provides an iPhone AI coding workstation with Claude Code integration, FreeLLMAPI model management, and agent coordination.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  # Core Flutter
+  flutter:
+    sdk: flutter
+
+  # State management
+  provider: ^6.0.0
+  riverpod: ^2.0.0
+  riverpod_annotation: ^2.0.0
+  freezed: ^2.4.0
+  freezed_annotation: ^2.4.0
+
+  # UI and design
+  cupertino_icons: ^1.0.6
+  flutter_svg: ^2.0.7
+  google_fonts: ^6.1.0
+  auto_size_text: ^3.0.0
+
+  # Navigation
+  go_router: ^13.0.0
+
+  # Secure storage
+  flutter_keychain: ^6.0.0
+  secure_storage: ^9.0.0
+
+  # Network and HTTP
+  http: ^1.2.0
+  dio: ^5.4.0
+
+  # Localization
+  intl: ^0.18.0
+  flutter_localizations:
+    sdk: flutter
+
+  # File management
+  path_provider: ^2.1.0
+  path: ^1.9.0
+  logger: ^2.0.0
+
+  # Git operations
+  git: ^5.1.0
+
+  # JSON serialization
+  json_annotation: ^4.8.0
+  build_runner: ^2.4.0
+  json_serializable: ^6.7.0
+
+  # Caching
+  shared_preferences: ^2.2.0
+  cached_network_image: ^3.3.0
+
+  # Animation
+  provider: ^6.0.0
+  animation: ^2.0.5
+
+  # Additional utilities
+  equatable: ^2.0.5
+  uuid: ^4.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.0
+  freezed_annotation: ^2.4.0
+  json_serializable: ^6.7.0
+  lint: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  cupertino: true
+
+  # Assets
+  assets:
+    - assets/icons/
+    - assets/illustrations/
+
+  # Annotations
+  # The following section is important for Flutter to ensure that you
+  # specify a proper font for your application.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+```
+
+## Initial Lib Structure
+
+### lib/app/
+- app.dart (FlutterEntry with gorouter setup)
+- router.dart (Navigation configuration)
+
+### lib/core/
+- theme.dart (Apple-inspired dark mode theme)
+- constants.dart
+- utils/
+  - formatters.dart
+  - validators.dart
+
+### lib/features/workspace/
+- workspace_page.dart
+- project_repository.dart
+- models.dart
+
+### lib/features/terminal/
+- terminal_page.dart
+- terminal_service.dart
+- command_history.dart
+
+### lib/features/agents/
+- agents_page.dart
+- claude_code_service.dart
+- antigravity_service.dart
+- agent_coordinator.dart
+
+### lib/features/providers/
+- provider_page.dart
+- free_llm_api_service.dart
+- model_repository.dart
+- provider_config.dart
+
+### lib/features/models/
+- model_page.dart
+- model_info.dart
+- model_repository.dart
+
+### lib/features/projects/
+- project_page.dart
+- project_repository.dart
+- file_operations.dart
+
+### lib/features/settings/
+- settings_page.dart
+- provider_settings.dart
+- security_settings.dart
+
+### lib/services/
+- authentication_service.dart
+- notification_service.dart
+- build_service.dart
+
+## Platform Abstraction Layer
+
+### lib/platform/
+- platform_service.dart (abstract base)
+- platform_iOS.dart (iOS implementation)
+- platform_desktop.dart (Windows/macOS implementation)
+
+Key platform abstractions:
+- file_system_operations()
+- terminal_execution()
+- keychain_secure_storage()
+- git_operations()
+- system_info()
+
+## First-Launch Onboarding (6 screens as specified)
+
+1. Welcome Screen - Introduces the AI coding workstation
+2. AI Providers Screen - Configure FreeLLMAPI and other supported providers
+3. Models Screen - Test connections and choose default models
+4. Agents Screen - Configure Claude Code and supported Antigravity integrations
+5. Development Environment Screen - Configure workspace, terminal, Git, and supported runtime functionality
+6. Verification Screen - Run actual checks for provider connectivity, model availability, project file access, terminal functionality, Git functionality, agent availability, and runtime availability
+
+## Build Configuration
+
+### codemagic.yaml (to be created in root)
+
+```yaml
+build:
+  os: macos
+  xcode:
+    scheme: Runner
+    workspace: Runner.xcworkspace
+  artifacts:
+    - output/ios/ipa/Runner.ipa
+
+pipelines:
+  ios:
+    **:
+      - step: Install Flutter
+        caches:
+          - flutter
+        - step: Install Dependencies
+        - step: Flutter Analyze
+        - step: Flutter Test
+        - step: Flutter Build iOS
+        - step: Export IPA
+```
+
+## Development Workflow (Windows)
+
+1. Edit Flutter code on Windows
+2. Run `flutter analyze` for static analysis
+3. Run `flutter test` for unit/integration tests
+4. Use Codemagic cloud builds for iOS IPA generation
+5. Trigger builds from Codemagic dashboard or API
+
+## Security
+
+- All API keys stored in iOS Keychain via flutter_keychain
+- Never hardcode credentials
+- Mask credentials in UI
+- Secure network connections with clear indicators
+- Agent activity logs with proper attribution
+
+## Known Limitations (to be documented)
+
+1. Terminal execution is hybrid: interface local, code execution remote
+2. Claude Code integration uses Antigravity as collaborating agent, not native iOS execution
+3. iOS sandboxing limits local Linux container execution
+4. Certain development tools require remote execution environment
+
+## Next Steps (Phase 3)
+
+1. Implement core navigation and theming
+2. Build first-launch onboarding wizard
+3. Integrate FreeLLMAPI provider configuration
+4. Set up Claude Code / Antigravity service interfaces
+5. Implement terminal UI with remote execution markers
+6. Create Git integration UI
+7. Configure Codemagic build pipeline
+8. Test Flutter analyze and test commands on Windows
