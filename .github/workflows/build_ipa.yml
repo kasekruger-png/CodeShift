@@ -1,0 +1,46 @@
+name: Build CodeShift iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-ipa:
+    name: Build Unsigned IPA
+    runs-on: macos-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.22.0"
+      
+      - name: Install dependencies
+        run: flutter pub get
+      
+      - name: Analyze code
+        run: flutter analyze
+      
+      - name: Build IPA (unsigned)
+        run: |
+          flutter build ipa --release --no-codesign
+      
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeshift-unsigned-ipa
+          path: build/ios/ipa/*.ipa
+      
+      - name: Print build info
+        run: |
+          echo "=== Build Complete ==="
+          echo "IPA location: build/ios/ipa/"
+          ls -la build/ios/ipa/
